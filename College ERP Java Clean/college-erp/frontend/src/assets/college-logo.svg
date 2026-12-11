@@ -1,0 +1,12 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8c7bff"/>
+      <stop offset="100%" stop-color="#5c8dff"/>
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="96" fill="url(#logoGrad)"/>
+  <circle cx="100" cy="100" r="96" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="4"/>
+  <text x="100" y="118" font-family="Arial, sans-serif" font-size="64" font-weight="800"
+        fill="#ffffff" text-anchor="middle">AI</text>
+</svg>

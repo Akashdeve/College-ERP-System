@@ -1,0 +1,220 @@
+/* Forms & Sheets module only. Global look comes from app.css. */
+
+/* Hidden panels must stay hidden even though these classes set display. */
+.fs-root[hidden],
+.fs-hide[hidden] {
+  display: none !important;
+}
+
+.fs-tabs {
+  width: 100%;
+}
+
+/* The whole module fills the right side: tab row on top, the open tab below it
+   takes all the remaining height. */
+.registry-layout.fs-root {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Top row: the tabs and the Google connection, one compact card. */
+.page-card.fs-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  flex: 0 0 auto;
+  padding: 8px 10px;
+}
+
+.fs-topbar .fs-tabs {
+  flex: 1;
+  min-width: 280px;
+  margin: 0;
+}
+
+.fs-topbar-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* Everything below the tab row. It fills what is left; tabs that are longer
+   than that scroll inside this area. */
+.fs-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+  min-height: 0;
+}
+
+.fs-body.fs-body-scroll {
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+/* The Forms and Sheets content is one column; its last card (the open form or
+   sheet) takes the space that is left below the other cards. */
+.fs-body.fs-body-scroll > .registry-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1 0 auto;
+}
+
+.fs-body.fs-body-scroll > .registry-layout > :last-child {
+  flex: 1 0 auto;
+}
+
+.fs-body > .fs-hide:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.fs-question {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto auto;
+  gap: 10px;
+  align-items: start;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.fs-question input,
+.fs-question select,
+.fs-question textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--border);
+  background: #fff;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: inherit;
+  outline: none;
+}
+
+.fs-question input:focus,
+.fs-question select:focus,
+.fs-question textarea:focus {
+  border-color: #8a7bff;
+  box-shadow: 0 0 0 4px rgba(124, 107, 242, 0.12);
+}
+
+.fs-question textarea {
+  grid-column: 1 / -1;
+  min-height: 72px;
+  resize: vertical;
+}
+
+.fs-question .fs-required {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+  padding-top: 10px;
+}
+
+.fs-question .fs-required input {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+}
+
+.fs-question .fs-remove {
+  padding: 10px 12px;
+  white-space: nowrap;
+}
+
+.fs-toolbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fs-toolbar .fs-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.fs-row-selected td {
+  background: #fafbff;
+}
+
+.fs-link-text {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+/* WhatsApp tab: the card fills the window height, and the chat fills the card. */
+.fs-wa-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+}
+
+.fs-wa-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fs-wa-status {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+}
+
+.fs-wa-frame {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.fs-wa-webview {
+  display: inline-flex;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 920px) {
+  .fs-question {
+    grid-template-columns: 1fr;
+  }
+
+  .fs-question .fs-required {
+    padding-top: 0;
+  }
+
+  .registry-layout.fs-root {
+    overflow: visible;
+  }
+
+  .fs-wa-card {
+    flex: none;
+    height: 75vh;
+    min-height: 420px;
+  }
+}
